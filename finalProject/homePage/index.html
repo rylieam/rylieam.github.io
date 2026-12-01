@@ -1,87 +1,506 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Your Wellness Journal</title>
-  <link rel="stylesheet" href="homePage.css">
+
+  <style>
+    /* Off-white background for the closed journal */
+    body {
+      box-sizing: border-box;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 40px 20px;
+
+      display: grid;
+      place-items: center;
+
+      background-color: #f7f5ef;
+      background-image: radial-gradient(
+        ellipse at center,
+        #fffdf8,
+        #f2efe7
+      );
+
+      color: #49392d;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    .book-scene {
+      position: relative;
+      width: min(100%, 640px);
+      padding: 20px 0;
+      perspective: 1600px;
+    }
+
+    /* The whole journal */
+    .book {
+      position: relative;
+      width: min(76vw, 360px);
+      aspect-ratio: 3 / 4;
+      margin: 0 auto;
+
+      transform-style: preserve-3d;
+      transition: transform 1600ms ease;
+    }
+
+    /* Rear hardcover */
+    .book-back {
+      position: absolute;
+      inset: 0 -5px -6px 0;
+      border: 1px solid #58624f;
+      border-radius: 5px 13px 13px 5px;
+      background: #65705a;
+
+      box-shadow:
+        12px 20px 30px rgba(65, 54, 38, 0.17),
+        3px 5px 8px rgba(65, 54, 38, 0.12);
+    }
+
+    /* Layered page edges */
+    .paper-edges {
+      position: absolute;
+      inset: 7px -1px -1px 8px;
+      border: 1px solid #d8ccb7;
+      border-radius: 2px 9px 9px 2px;
+
+      background: repeating-linear-gradient(
+        to bottom,
+        #f4ebd9 0,
+        #f4ebd9 2px,
+        #dfd3bd 2px,
+        #f8f1e3 3px,
+        #f8f1e3 5px
+      );
+    }
+
+    /* Page revealed when the journal opens */
+    .title-page,
+    .turning-page {
+      position: absolute;
+      inset: 5px 5px 7px 4px;
+      border: 1px solid #dfd2ba;
+      border-radius: 1px 7px 7px 1px;
+      background-color: #eee4d2;
+      background-image: linear-gradient(
+        to right,
+        rgba(100, 76, 47, 0.13),
+        transparent 12%,
+        rgba(255, 251, 239, 0.5)
+      );
+    }
+
+    .title-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .page-eyebrow {
+      color: #887157;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .title-page h2 {
+      margin: 28px 0 18px;
+      color: #604733;
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: normal;
+      line-height: 1.4;
+    }
+
+    .page-ornament {
+      color: #a88c63;
+      font-size: 1.8rem;
+    }
+
+    .title-page p {
+      color: #7b6854;
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+
+    /* Pages turn around the binding */
+    .turning-page {
+      transform-origin: left center;
+      backface-visibility: visible;
+    }
+
+    .page-one {
+      z-index: 3;
+    }
+
+    .page-two {
+      z-index: 2;
+    }
+
+    .page-three {
+      z-index: 1;
+    }
+
+    /* Hardcover */
+    .book-cover {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+
+      border-radius: 4px 12px 12px 4px;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+    }
+
+    .cover-front,
+    .cover-inside {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Muted sage cloth cover */
+    .cover-front {
+      padding: 24px 22px 24px 30px;
+      border: 1px solid #59654f;
+
+      background-color: #78836b;
+      background-image:
+        linear-gradient(
+          to right,
+          rgba(34, 44, 28, 0.28),
+          transparent 7%,
+          rgba(255, 255, 255, 0.09) 10%,
+          transparent 13%
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.035) 0,
+          rgba(255, 255, 255, 0.035) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(35, 45, 30, 0.035) 0,
+          rgba(35, 45, 30, 0.035) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+
+      box-shadow:
+        inset -3px 0 5px rgba(35, 44, 29, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 0.17),
+        4px 2px 7px rgba(55, 45, 30, 0.13);
+    }
+
+    /* Decorative embossed border */
+    .cover-frame {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      height: 100%;
+      padding: 22px 12px 16px;
+
+      border: 1px solid rgba(244, 229, 190, 0.6);
+      outline: 1px solid rgba(244, 229, 190, 0.22);
+      outline-offset: -6px;
+
+      color: #fff4d9;
+      text-align: center;
+    }
+
+    .cover-eyebrow {
+      margin: 0 0 15px;
+      font-size: 0.58rem;
+      letter-spacing: 0.13em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+
+    .cover-ornament {
+      color: #ecdbb1;
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .cover-title {
+      margin: 14px 0 18px;
+      color: #fff4d9;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 6.5vw, 3rem);
+      font-weight: normal;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+
+      text-shadow: 0 1px 1px rgba(42, 52, 35, 0.3);
+    }
+
+    .cover-title span {
+      font-style: italic;
+    }
+
+    .cover-divider {
+      width: 48px;
+      height: 1px;
+      background: rgba(244, 229, 190, 0.65);
+    }
+
+    .cover-note {
+      margin: 15px 0 22px;
+      color: #fff4d9;
+      font-size: 0.8rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .open-book-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+
+      min-height: 44px;
+      padding: 10px 19px;
+
+      border: 1px solid #eddfbd;
+      border-radius: 3px;
+      background: #f4ead4;
+      color: #4b5841;
+
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+
+      box-shadow: 0 2px 4px rgba(35, 44, 29, 0.12);
+      transition: background-color 150ms ease;
+    }
+
+    .open-book-btn:hover {
+      background: #fff7e5;
+    }
+
+    .open-book-btn:focus-visible {
+      outline: 3px solid #fff8e8;
+      outline-offset: 5px;
+    }
+
+    .open-book-btn:disabled {
+      cursor: default;
+    }
+
+    .cover-footer {
+      margin-top: auto;
+      padding-top: 18px;
+      color: #f4e8ca;
+      font-size: 0.55rem;
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+    }
+
+    /* Inside lining of the front cover */
+    .cover-inside {
+      transform: rotateY(180deg);
+      border: 10px solid #69765d;
+
+      background-color: #ded9c5;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent 0,
+        transparent 10px,
+        rgba(119, 131, 101, 0.1) 10px,
+        rgba(119, 131, 101, 0.1) 11px
+      );
+    }
+
+    /* Screen-reader status */
+    .opening-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Opening animation */
+    .book.opening {
+      transform: translateX(8%) scale(0.92);
+    }
+
+    .book.opening .book-cover {
+      animation: open-cover 1200ms ease-in-out forwards;
+    }
+
+    .book.opening .page-one {
+      animation: turn-page 1000ms 450ms ease-in-out forwards;
+    }
+
+    .book.opening .page-two {
+      animation: turn-page 1000ms 700ms ease-in-out forwards;
+    }
+
+    .book.opening .page-three {
+      animation: turn-page 1000ms 950ms ease-in-out forwards;
+    }
+
+    @keyframes open-cover {
+      from {
+        transform: rotateY(0deg);
+      }
+
+      to {
+        transform: rotateY(-105deg);
+      }
+    }
+
+    @keyframes turn-page {
+      from {
+        transform: rotateY(0deg);
+      }
+
+      to {
+        transform: rotateY(-105deg);
+      }
+    }
+
+    @media (max-width: 400px) {
+      body {
+        padding: 24px 12px;
+      }
+
+      .cover-front {
+        padding: 18px 16px 18px 24px;
+      }
+
+      .cover-frame {
+        padding: 18px 8px 12px;
+      }
+
+      .cover-eyebrow {
+        font-size: 0.5rem;
+        margin-bottom: 10px;
+      }
+
+      .cover-title {
+        margin: 10px 0 14px;
+      }
+
+      .cover-note {
+        margin: 12px 0 16px;
+        font-size: 0.7rem;
+      }
+
+      .cover-footer {
+        padding-top: 12px;
+        font-size: 0.48rem;
+      }
+    }
+
+    /* Respect reduced-motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .book,
+      .open-book-btn {
+        transition: none;
+      }
+
+      .book.opening .book-cover,
+      .book.opening .turning-page {
+        animation: none;
+      }
+    }
+  </style>
+
+  <script src="script.js" defer></script>
 </head>
 
 <body>
-
-  <div class="book-scene">
-
+  <main class="book-scene" aria-label="Your Wellness Journal">
     <div class="book" id="book">
 
-      <!-- Book spine -->
-      <div class="book-spine"></div>
+      <!-- Back cover and paper edges -->
+      <div class="book-back" aria-hidden="true"></div>
+      <div class="paper-edges" aria-hidden="true"></div>
 
-      <!-- Pages underneath the cover -->
-      <div class="page-stack">
+      <!-- Opening page -->
+      <div class="title-page" aria-hidden="true">
+        <span class="page-eyebrow">Your wellness journal</span>
 
-        <div class="page">
-          <div class="page-front"></div>
-          <div class="page-back"></div>
-        </div>
+        <h2>A little space<br>for yourself.</h2>
 
-        <div class="page">
-          <div class="page-front"></div>
-          <div class="page-back"></div>
-        </div>
+        <span class="page-ornament">✧</span>
 
-        <div class="page">
-          <div class="page-front"></div>
-          <div class="page-back"></div>
-        </div>
-
-        <div class="page">
-          <div class="page-front"></div>
-          <div class="page-back"></div>
-        </div>
-
-        <div class="page">
-          <div class="page-front"></div>
-          <div class="page-back"></div>
-        </div>
-
+        <p>One page at a time.</p>
       </div>
 
-      <!-- Front hardcover -->
-      <div class="book-cover" id="cover-card">
+      <!-- Turning pages -->
+      <div class="turning-page page-one" aria-hidden="true"></div>
+      <div class="turning-page page-two" aria-hidden="true"></div>
+      <div class="turning-page page-three" aria-hidden="true"></div>
 
-        <!-- Outside of cover -->
+      <!-- Front cover -->
+      <div class="book-cover">
         <div class="cover-front">
+          <div class="cover-frame">
+            <p class="cover-eyebrow">
+              A little space for yourself
+            </p>
 
-          <span class="heart h1">&#9825;</span>
-          <span class="heart h2">&#9825;</span>
-          <span class="heart h3">&#9825;</span>
-          <span class="heart h4">&#9825;</span>
-          <span class="heart h5">&#9825;</span>
-          <span class="heart h6">&#9825;</span>
+            <span class="cover-ornament" aria-hidden="true">✧</span>
 
-          <h1 class="cover-title">
-            YOUR WELLNESS<br>JOURNAL
-          </h1>
+            <h1 class="cover-title">
+              Your<br>
+              Wellness<br>
+              <span>Journal</span>
+            </h1>
 
-          <button id="open-book-btn" class="open-book-btn">
-            OPEN BOOK
-          </button>
+            <div class="cover-divider" aria-hidden="true"></div>
 
+            <p class="cover-note">
+              Plan gently. Reflect often.
+            </p>
+
+            <button
+              type="button"
+              id="open-book-btn"
+              class="open-book-btn"
+            >
+              Open Book
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+
+            <span class="cover-footer" aria-hidden="true">
+              Moments &amp; little beginnings
+            </span>
+          </div>
         </div>
 
-        <!-- Inside of cover -->
-        <div class="cover-inside">
-          <h2>YOUR WELLNESS JOURNAL</h2>
-          <p>A little space for yourself.</p>
-        </div>
-
+        <div class="cover-inside" aria-hidden="true"></div>
       </div>
-
     </div>
-  </div>
 
-  <script src="script.js"></script>
-
+    <p
+      class="opening-status"
+      id="opening-status"
+      role="status"
+      aria-live="polite"
+    ></p>
+  </main>
 </body>
 </html>
