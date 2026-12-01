@@ -1,33 +1,307 @@
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
+/* Same vintage paper background */
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #49392d;
+  background-color: #eee4d2;
+  background-image:
+    radial-gradient(
+      ellipse at top left,
+      rgba(255, 252, 240, 0.7),
+      transparent 65%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(103, 76, 45, 0.025) 0,
+      rgba(103, 76, 45, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  font-family: Georgia, "Times New Roman", serif;
 }
-th, td {
-  border: 1px solid var(--border-color);
-  padding: 12px;
+
+.container {
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 1100px;
+  margin: 32px auto 60px;
+  padding: 24px;
+  overflow-x: auto;
+}
+
+/* Page heading */
+header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #cbb99e;
+}
+
+header h1 {
+  flex: 1;
+  margin: 0;
+  color: #49392d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+header > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #604733;
+  background: transparent;
+  font-size: 1.7rem;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.back-btn:hover {
+  background: rgba(96, 71, 51, 0.08);
+}
+
+/* Header buttons */
+#add-chore-btn,
+#reset-btn {
+  padding: 10px 16px;
+  border: 1px solid #68755d;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+#add-chore-btn {
+  background: #68755d;
+  color: #fff8e9;
+}
+
+#add-chore-btn:hover {
+  border-color: #536049;
+  background: #536049;
+}
+
+/* !important overrides the red background in your HTML. */
+#reset-btn {
+  border-color: #ae8e7e;
+  background: #f1e3d9 !important;
+  color: #744f42;
+}
+
+#reset-btn:hover {
+  border-color: #946f5e;
+  background: #e6d2c4 !important;
+}
+
+/* Weekly planner */
+#chore-table {
+  width: 100%;
+  min-width: 770px;
+  margin-top: 10px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #bcac93;
+  border-radius: 9px;
+  background: #fbf6eb;
+  box-shadow:
+    0 6px 18px rgba(85, 62, 39, 0.08),
+    0 1px 3px rgba(85, 62, 39, 0.05);
+}
+
+#chore-table th,
+#chore-table td {
+  box-sizing: border-box;
+  width: calc(100% / 7);
+  padding: 12px 8px;
+  border: 0;
+  border-right: 1px solid #ded2bd;
   text-align: center;
   vertical-align: top;
-  width: 14.28%;
 }
-th {
-  background: #f1f5f9;
-  color: #334155;
+
+#chore-table th:last-child,
+#chore-table td:last-child {
+  border-right: 0;
 }
+
+/* Muted sage day headings */
+#chore-table th {
+  padding: 18px 6px;
+  border-bottom: 2px solid #a3ab92;
+  background: #dfe3d4;
+  color: #47533f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+}
+
+#chore-table thead tr:first-child th:first-child {
+  border-top-left-radius: 8px;
+}
+
+#chore-table thead tr:first-child th:last-child {
+  border-top-right-radius: 8px;
+}
+
+/* Subtle ruled-paper columns */
+#chore-table td {
+  height: 280px;
+  background-color: #fbf6eb;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    rgba(164, 143, 111, 0.1) 35px,
+    rgba(164, 143, 111, 0.1) 36px
+  );
+}
+
+#chore-table tbody tr + tr td {
+  border-top: 1px solid #ded2bd;
+}
+
+/* A slightly warmer tint for weekends */
+#chore-table td:first-child,
+#chore-table td:last-child {
+  background-color: #f5eddf;
+}
+
+#chore-table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 8px;
+}
+
+#chore-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 8px;
+}
+
+/* Chores resemble little paper notes */
 .chore-item {
-  background: #e0f2fe;
-  color: #0369a1;
-  padding: 6px 8px;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  margin-bottom: 6px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 6px;
+
+  margin-bottom: 10px;
+  padding: 10px 8px;
+
+  border: 1px solid #d5d9c5;
+  border-left: 3px solid #929f7d;
+  border-radius: 3px 6px 6px 3px;
+
+  background: #e9ecdf;
+  color: #46503d;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+
+  box-shadow: 0 2px 3px rgba(73, 57, 45, 0.05);
 }
+
+/* Alternating note colors */
+.chore-item:nth-child(3n + 2) {
+  border-color: #e0cbbd;
+  border-left-color: #b28b73;
+  background: #f1e3d8;
+  color: #694f3f;
+}
+
+.chore-item:nth-child(3n + 3) {
+  border-color: #ced4dc;
+  border-left-color: #8b98a5;
+  background: #e6e9ed;
+  color: #4e5b68;
+}
+
+.chore-item > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Remove-chore buttons */
 .chore-item button {
-  background: none;
-  color: #e74c3c;
-  padding: 0 4px;
-  font-size: 0.9rem;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 26px;
+  min-height: 26px;
+  margin: 0;
+  padding: 2px 5px;
+
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #89594b;
+
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chore-item button:hover {
+  background: rgba(137, 89, 75, 0.12);
+  color: #683f34;
+}
+
+/* Visible keyboard focus */
+.back-btn:focus-visible,
+#add-chore-btn:focus-visible,
+#reset-btn:focus-visible,
+.chore-item button:focus-visible {
+  outline: 3px solid #806747;
+  outline-offset: 3px;
+}
+
+/* Scroll sideways to view the week on smaller screens. */
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 16px);
+    margin-top: 16px;
+    padding: 16px 8px 28px;
+  }
+
+  header {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  header h1 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  header > div {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  #add-chore-btn,
+  #reset-btn {
+    padding: 9px 13px;
+  }
 }
