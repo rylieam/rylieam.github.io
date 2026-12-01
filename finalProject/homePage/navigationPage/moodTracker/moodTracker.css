@@ -1,42 +1,136 @@
 .legend {
   display: flex;
-  gap: 15px;
+  gap: 12px;
   flex-wrap: wrap;
   margin-bottom: 20px;
   font-size: 0.9rem;
 }
+
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color, #ccc);
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: grab;
 }
+
+.legend-item:active {
+  cursor: grabbing;
+}
+
+.legend-item[aria-pressed="true"] {
+  outline: 3px solid #333;
+  outline-offset: 2px;
+}
+
 .box {
   width: 14px;
   height: 14px;
   display: inline-block;
   border-radius: 3px;
+  pointer-events: none;
 }
-.happy { background: #f1c40f; }
-.sad { background: #3498db; }
-.mad { background: #e74c3c; }
-.anxious { background: #9b59b6; }
-.stressed { background: #e67e22; }
-.sick { background: #2ecc71; }
 
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
 }
+
 .cal-day {
-  border: 1px solid var(--border-color);
-  min-height: 80px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 90px;
   padding: 8px;
+  border: 1px solid var(--border-color, #ccc);
   border-radius: 4px;
   background: #fff;
+  color: #17212b;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.cal-day .day-num {
+
+.day-num {
+  display: block;
   font-weight: bold;
   font-size: 0.85rem;
-  color: var(--text-muted);
+}
+
+.day-mood {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.cal-day > span {
+  pointer-events: none;
+}
+
+/* These rules must come after the calendar's white background. */
+
+.box.happy,
+.cal-day.happy {
+  background: #f1c40f;
+}
+
+.box.sad,
+.cal-day.sad {
+  background: #3498db;
+}
+
+.box.mad,
+.cal-day.mad {
+  background: #e74c3c;
+}
+
+.box.anxious,
+.cal-day.anxious {
+  background: #9b59b6;
+}
+
+.box.stressed,
+.cal-day.stressed {
+  background: #e67e22;
+}
+
+.box.sick,
+.cal-day.sick {
+  background: #2ecc71;
+}
+
+.cal-day.drag-over {
+  outline: 3px dashed #333;
+  outline-offset: -4px;
+}
+
+.legend-item:focus-visible,
+.cal-day:focus-visible {
+  outline: 3px solid #17212b;
+  outline-offset: 3px;
+}
+
+#mood-status {
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .cal-day {
+    min-height: 75px;
+    padding: 4px;
+  }
+
+  .day-mood {
+    font-size: 0.65rem;
+  }
 }

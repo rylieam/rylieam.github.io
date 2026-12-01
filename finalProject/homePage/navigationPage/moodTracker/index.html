@@ -6,26 +6,67 @@
   <title>Mood Tracker - December</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="moodTracker.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <div class="container">
     <header>
-      <a href="../" class="back-btn">&larr;</a>
+      <a href="../" class="back-btn" aria-label="Back to journal">&larr;</a>
       <h1>Mood Tracker: December</h1>
-      <button id="log-mood-btn">Log Today's Mood</button>
+      <button type="button" id="log-mood-btn">
+        Log Today's Mood
+      </button>
     </header>
-    
-    <div class="legend">
-      <span class="legend-item"><span class="box happy"></span> Happy</span>
-      <span class="legend-item"><span class="box sad"></span> Sad</span>
-      <span class="legend-item"><span class="box mad"></span> Mad</span>
-      <span class="legend-item"><span class="box anxious"></span> Anxious</span>
-      <span class="legend-item"><span class="box stressed"></span> Stressed</span>
-      <span class="legend-item"><span class="box sick"></span> Sick</span>
+
+    <p>
+      Drag a mood onto a day to color it in.
+      You can also click or tap a mood, then select a day.
+    </p>
+
+    <div class="legend" role="group" aria-label="Choose a mood">
+      <button type="button" class="legend-item" draggable="true"
+              data-mood="Happy" aria-pressed="false">
+        <span class="box happy" aria-hidden="true"></span>
+        Happy
+      </button>
+
+      <button type="button" class="legend-item" draggable="true"
+              data-mood="Sad" aria-pressed="false">
+        <span class="box sad" aria-hidden="true"></span>
+        Sad
+      </button>
+
+      <button type="button" class="legend-item" draggable="true"
+              data-mood="Mad" aria-pressed="false">
+        <span class="box mad" aria-hidden="true"></span>
+        Mad
+      </button>
+
+      <button type="button" class="legend-item" draggable="true"
+              data-mood="Anxious" aria-pressed="false">
+        <span class="box anxious" aria-hidden="true"></span>
+        Anxious
+      </button>
+
+      <button type="button" class="legend-item" draggable="true"
+              data-mood="Stressed" aria-pressed="false">
+        <span class="box stressed" aria-hidden="true"></span>
+        Stressed
+      </button>
+
+      <button type="button" class="legend-item" draggable="true"
+              data-mood="Sick" aria-pressed="false">
+        <span class="box sick" aria-hidden="true"></span>
+        Sick
+      </button>
     </div>
 
-    <div id="calendar-grid" class="calendar-grid"></div>
+    <p id="mood-status" role="status" aria-live="polite">
+      Choose a mood to get started.
+    </p>
+
+    <div id="calendar-grid" class="calendar-grid"
+         role="group" aria-label="December days"></div>
   </div>
-  <script src="script.js"></script>
 </body>
 </html>
