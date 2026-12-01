@@ -4,18 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book Shelf</title>
+
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="bookshelf.css">
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <header>
-      <a href="../" class="back-btn">&larr;</a>
-      <h1>Book Shelf</h1>
-      <button id="add-book-btn">+ Add Book</button>
+      <a href="../" class="back-btn" aria-label="Back to journal">
+        &larr;
+      </a>
+
+      <h1>My Bookshelf</h1>
+
+      <button type="button" id="add-book-btn">
+        + Add Book
+      </button>
     </header>
-    <div id="shelf-grid" class="shelf-grid"></div>
-  </div>
+
+    <p class="bookshelf-intro">
+      A little home for every book you've read.
+    </p>
+
+    <p id="book-status" role="status" aria-live="polite"></p>
+
+    <div
+      class="bookshelf-scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Bookshelf. Scroll horizontally if needed."
+    >
+      <div id="shelf-grid" class="bookshelf"></div>
+    </div>
+  </main>
+
   <script src="script.js"></script>
 </body>
 </html>
