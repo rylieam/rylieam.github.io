@@ -1,76 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Wellness Journal - Home</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f4f7f6;
-            margin: 0;
-            padding: 40px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .container {
-            background: white;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            max-width: 800px;
-            width: 100%;
-            text-align: center;
-        }
-        h1 {
-            color: #333;
-            margin-bottom: 30px;
-            letter-spacing: 2px;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-        .card {
-            background: #fafafa;
-            border: 2px solid #e0e0e0;
-            padding: 25px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: #444;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        .card:hover {
-            border-color: #4a90e2;
-            background: #f0f7ff;
-            transform: translateY(-3px);
-            box-shadow: 0 4px 10px rgba(74, 144, 226, 0.2);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Your Wellness Journal - Home</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="navigationPage.css">
 </head>
-<body>
-    <div class="container">
-        <h1>Table of Contents</h1>
-        <div class="grid">
-            <a href="homework/" class="card">📋 Homework Tracker</a>
-            <a href="chores/" class="card">🧹 Chore Chart</a>
-            <a href="mealPrep/" class="card">🥗 Meal Prep / Pack Food List</a>
-            <a href="bookshelf/" class="card">📚 Book Shelf</a>
-            <a href="moodTracker/" class="card">🎨 Mood Tracker</a>
-            <a href="journal/" class="card">📖 Nightly Journal</a>
-            <a href="../" class="card">Close Book</a>
-        </div>
-    </div>
-    <script src="script.js"></script>
+<body class="navigation-page">
+  <main class="home-container">
+    <header class="journal-heading">
+      <p class="eyebrow">Your wellness journal</p>
+
+      <h1>Table of Contents</h1>
+
+      <div class="heading-divider" aria-hidden="true">
+        <span></span>
+        <span class="divider-diamond"></span>
+        <span></span>
+      </div>
+
+      <p class="welcome-note">
+        A little space to plan, reflect, and care for yourself.
+      </p>
+    </header>
+
+    <nav class="nav-grid" aria-label="Journal sections">
+      <a href="homework/" class="nav-card">
+        <span class="chapter-number" aria-hidden="true">01</span>
+        <span class="card-copy">
+          <span class="card-title">Homework Tracker</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a href="chores/" class="nav-card">
+        <span class="chapter-number" aria-hidden="true">02</span>
+        <span class="card-copy">
+          <span class="card-title">Chore Chart</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a href="mealPrep/" class="nav-card">
+        <span class="chapter-number" aria-hidden="true">03</span>
+        <span class="card-copy">
+          <span class="card-title">Meal Prep &amp; Food List</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a href="bookshelf/" class="nav-card">
+        <span class="chapter-number" aria-hidden="true">04</span>
+        <span class="card-copy">
+          <span class="card-title">My Bookshelf</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a href="moodTracker/" class="nav-card">
+        <span class="chapter-number" aria-hidden="true">05</span>
+        <span class="card-copy">
+          <span class="card-title">Mood Tracker</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <a href="journal/" class="nav-card">
+        <span class="chapter-number" aria-hidden="true">06</span>
+        <span class="card-copy">
+          <span class="card-title">Nightly Journal</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </nav>
+
+    <footer class="journal-footer">
+      <p>One page at a time.</p>
+
+      <a href="../" class="close-book">
+        <span aria-hidden="true">&larr;</span>
+        Close Book
+      </a>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
